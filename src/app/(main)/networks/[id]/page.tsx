@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import NetworkDetailDisplay from "@/components/NetworkDetailDisplay";
+import NetworkDetailDisplay from "@/components/sidebar/NetworkDetailDisplay";
 import { getNetworkDetailsById } from "@/lib/api";
 import type { Station } from "@/lib/types";
 import type { Metadata } from "next";

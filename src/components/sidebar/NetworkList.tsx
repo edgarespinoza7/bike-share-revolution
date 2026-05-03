@@ -92,18 +92,7 @@ export default function NetworkList({ networks }: { networks: Network[] }) {
   }, [networks, search, countryFilter]);
 
   // Memoized calculation for paginated networks
-  // This takes the 'filtered' list and slices it for the current 'page'.
-  // It also handles resetting the page to 1 if filters change and the current page becomes invalid.
   const paginated = useMemo(() => {
-    const newTotalPages = Math.ceil(filtered.length / pageSize);
-    // If current page is beyond the new total pages (and there are pages), reset to page 1
-    if (page > newTotalPages && newTotalPages > 0) {
-      setPage(1);
-    } else if (newTotalPages === 0 && page !== 1) {
-      // If no results, reset to page 1
-      setPage(1);
-    }
-    // Slice the filtered array to get items for the current page
     return filtered.slice((page - 1) * pageSize, page * pageSize);
   }, [filtered, page, pageSize]);
 

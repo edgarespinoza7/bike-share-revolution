@@ -1,5 +1,5 @@
 import { getBikeNetworks } from "@/lib/api";
-import NetworkList from "@/components/NetworkList";
+import NetworkList from "@/components/sidebar/NetworkList";
 import { Network } from "@/lib/types";
 
 export default async function HomePage() {
@@ -7,4 +7,3 @@ export default async function HomePage() {
 
   return <NetworkList networks={networks} />;
 }
-
