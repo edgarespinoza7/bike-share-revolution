@@ -5,12 +5,10 @@ import { getNetworkDetailsById } from "@/lib/api";
 import type { Station } from "@/lib/types";
 import type { Metadata } from "next";
 
-// Define the props with params as a Promise
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-// Update the page component to await params
 export default async function NetworkDetailPage({ params }: Props) {
   const { id } = await params;
 
@@ -19,7 +17,7 @@ export default async function NetworkDetailPage({ params }: Props) {
       <div className="p-4">
         <p>Invalid network ID provided.</p>
         <Button asChild variant="link">
-          <Link href="/">Back to list</Link>
+          <Link href="/map">Back to list</Link>
         </Button>
       </div>
     );
@@ -32,7 +30,7 @@ export default async function NetworkDetailPage({ params }: Props) {
       <div className="p-4">
         <p>Network not found or failed to load.</p>
         <Button asChild variant="link">
-          <Link href="/">Back to list</Link>
+          <Link href="/map">Back to list</Link>
         </Button>
       </div>
     );
@@ -45,7 +43,6 @@ export default async function NetworkDetailPage({ params }: Props) {
   );
 }
 
-// Update the generateMetadata function to await params
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   return {

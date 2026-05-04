@@ -3,13 +3,11 @@ import { Poppins } from "next/font/google";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-
-
 const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
-  weight: ["400", "700"], 
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -24,9 +22,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(poppins.className, "bg-white text-primary h-screen")}
-      >
+      <body className={cn(poppins.className, "flex flex-col bg-white text-primary")}>
         {children}
       </body>
     </html>

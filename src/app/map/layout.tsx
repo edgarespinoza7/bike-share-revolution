@@ -5,7 +5,7 @@ import { Network } from "@/lib/types";
 import { Suspense } from "react";
 import Loading from "./loading";
 
-export default async function MainLayout({
+export default async function MapLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -15,15 +15,14 @@ export default async function MainLayout({
   return (
     <MapInteractionProvider>
       <Suspense fallback={<Loading />}>
-        <div className="flex max-h-full md:h-dvh flex-col md:flex-row">
-          {/* Sidebar Area */}
-          <div className="order-2 md:order-1 w-full md:w-[550px] h-[60vh] md:h-screen overflow-hidden">
-            {/* Dynamic content */}
+        <div className="flex h-[calc(100dvh-3.5rem)] flex-col md:flex-row">
+          {/* Sidebar */}
+          <div className="order-2 md:order-1 w-full md:w-[550px] h-[60vh] md:h-full overflow-hidden">
             <div className="h-full">{children}</div>
           </div>
 
-          {/* Map Area */}
-          <div className="order-1 md:order-2 w-full h-[40vh] md:h-screen md:flex-1">
+          {/* Map */}
+          <div className="order-1 md:order-2 w-full h-[40vh] md:h-full md:flex-1">
             <Map networks={networks} />
           </div>
         </div>

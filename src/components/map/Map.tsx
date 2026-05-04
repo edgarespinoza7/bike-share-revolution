@@ -270,7 +270,7 @@ export default function Map({ networks }: { networks: Network[] }) {
             const networkId = target.getAttribute("data-network-id");
             if (networkId) {
               // Use Next.js router to navigate to the network's detail page
-              router.push(`/networks/${networkId}`);
+              router.push(`/map/networks/${networkId}`);
             }
           },
           { once: true } // Ensures the listener is removed after one click
@@ -365,6 +365,7 @@ export default function Map({ networks }: { networks: Network[] }) {
       zoom: initialZoom,
       projection: "mercator",
       antialias: true, // Improves rendering quality
+      cooperativeGestures: true, // Better for scrollable pages
     });
 
     // 4. Store the Map Instance in a Ref

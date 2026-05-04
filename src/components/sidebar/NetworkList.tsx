@@ -227,11 +227,11 @@ export default function NetworkList({ networks }: { networks: Network[] }) {
     >
       <div className="flex flex-col h-full overflow-y-auto scrollbar-hide">
         {/* Sidebar Header */}
-        <div className="px-10 pt-10 pb-4">
+        <div className="px-4 sm:px-6 md:px-10 pt-10 pb-4">
           <Header />
         </div>
 
-        <div className="px-10 pb-4 flex flex-col 2xl:flex-row gap-2">
+        <div className="px-4 sm:px-6 md:px-10 pb-4 flex flex-col 2xl:flex-row gap-2">
           {/* Wrapper for Input and Country filters */}
           <div className="relative flex-grow">
             {" "}
@@ -322,7 +322,7 @@ export default function NetworkList({ networks }: { networks: Network[] }) {
           </Popover>
         </div>
         {/* Network Cards */}
-        <ScrollArea className="flex-1 px-10">
+        <ScrollArea className="flex-1 px-4 sm:px-6 md:px-10">
           <div className="space-y-4">
             {paginated.map((network) => (
               <NetworkCard key={network.id} network={network} />

@@ -23,7 +23,7 @@ export default function NetworkCard({ network }: NetworkCardProps) {
   const router = useRouter();
 
   const handleCardClick = (id: string) => {
-    router.push(`/networks/${id}`);
+    router.push(`/map/networks/${id}`);
   };
 
   return (
@@ -35,32 +35,35 @@ export default function NetworkCard({ network }: NetworkCardProps) {
         <CardTitle className="font-semibold text-xl text-primary py-2">
           {network.name}
         </CardTitle>
-        <CardDescription className="pb-2 flex gap-2 items-center">
-          <div className="text-secondary bg-[#EFF4FE] p-1 rounded-md">
-            <MapPin className="stroke-1" />
+        <CardDescription className="pb-2 flex gap-2 items-center overflow-hidden">
+          <div className="text-secondary bg-[#EFF4FE] p-1 rounded-md shrink-0">
+            <MapPin className="stroke-1 h-4 w-4" />
           </div>
-          {network.location.city},{" "}
-          {countryMap[network.location.country] || network.location.country}
+          <span className="truncate">
+            {network.location.city},{" "}
+            {countryMap[network.location.country] || network.location.country}
+          </span>
         </CardDescription>
         <div className="flex flex-col md:flex-row justify-between items-center gap-2 min-h-[40px]">
-            <div className="flex gap-2 items-center flex-grow w-full md:w-auto">
-              <CardDescription className="pb-2 flex gap-2 items-center flex-grow">
-                <div className="text-secondary bg-[#EFF4FE] p-1 rounded-md">
-                  <BriefcaseBusiness className="stroke-1" />
-                </div>
-                {/* {companyArray.join(", ") || "N/A"} */}
+          <div className="flex gap-2 items-center w-full">
+            <CardDescription className="flex gap-2 items-center flex-grow overflow-hidden">
+              <div className="text-secondary bg-[#EFF4FE] p-1 rounded-md shrink-0">
+                <BriefcaseBusiness className="stroke-1 h-4 w-4" />
+              </div>
+              <span className="truncate text-xs sm:text-sm">
                 {Array.isArray(network.company)
-               ? network.company.join(", ") || "N/A"
-               : network.company || "N/A"}
-              </CardDescription>
-              <Button
-                className="bg-white text-secondary hover:bg-primary hover:text-white transition-colors duration-300 rounded-full w-10 h-10 flex-shrink-0 md:w-[60px] cursor-pointer shadow-md"
-                onClick={() => handleCardClick(network.id)}
-              >
-                <MoveRight className="stroke-2 antialiased" />
-              </Button>
-            </div>
-          {/* )} */}
+                  ? network.company.join(", ") || "N/A"
+                  : network.company || "N/A"}
+              </span>
+            </CardDescription>
+            <Button
+              className="bg-white text-secondary hover:bg-primary hover:text-white transition-colors duration-300 rounded-full w-8 h-8 md:w-10 md:h-10 flex-shrink-0 cursor-pointer shadow-sm border border-accent/10"
+              onClick={() => handleCardClick(network.id)}
+              size="icon"
+            >
+              <MoveRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>
