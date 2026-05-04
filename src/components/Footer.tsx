@@ -21,7 +21,7 @@ export default function Footer() {
                 <div className="h-4 w-4 bg-orange-300 rounded-sm animate-pulse" />
               </div>
               <span className="text-2xl font-bold tracking-tighter">
-                Bike Share Revolution
+                The Bike Share Revolution
               </span>
             </motion.div>
             <p className="text-primary-foreground/60 max-w-sm leading-relaxed">
@@ -33,7 +33,7 @@ export default function Footer() {
 
           <div className="flex flex-col gap-6">
             <span className="text-xs uppercase tracking-[0.3em] font-semibold opacity-40">
-              Developer
+              Contact me
             </span>
             <div className="flex gap-4">
               <motion.a

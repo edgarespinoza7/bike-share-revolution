@@ -15,7 +15,7 @@ export default async function MapLayout({
   return (
     <MapInteractionProvider>
       <Suspense fallback={<Loading />}>
-        <div className="flex h-[calc(100dvh-3.5rem)] flex-col md:flex-row">
+        <div className="flex h-dvh flex-col md:flex-row">
           {/* Sidebar */}
           <div className="order-2 md:order-1 w-full md:w-[550px] h-[60vh] md:h-full overflow-hidden">
             <div className="h-full">{children}</div>

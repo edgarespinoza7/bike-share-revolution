@@ -55,7 +55,9 @@ export default function Hero() {
           </p>
         </div>
         <div className="flex flex-col items-center">
-          <p className="text-4xl md:text-7xl tabular-nums">{countriesCount}+</p>
+          <p className="text-4xl font-medium md:text-7xl tabular-nums">
+            {countriesCount}+
+          </p>
           <p className="text-base text-white/60 mt-3 uppercase tracking-wider">
             countries
           </p>

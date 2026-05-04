@@ -52,7 +52,6 @@ export default function SearchCity({ networks }: { networks: Network[] }) {
     (s) => (s.free_bikes ?? 0) > 0 || (s.empty_slots ?? 0) > 0,
   ).length;
 
-
   const uniqueCities = networks
     .reduce((acc: Network[], current) => {
       const cityExists = acc.find(
@@ -253,9 +252,6 @@ export default function SearchCity({ networks }: { networks: Network[] }) {
 
         {/* CTA */}
         <div className="flex flex-col items-center gap-6 pt-12 border-t border-white/10">
-          <p className="text-white/40 text-base italic">
-            Every city has a story like this one.
-          </p>
           <motion.div
             className="flex flex-col items-center gap-4 text-white/40 mt-4"
             initial={{ opacity: 0 }}
@@ -263,7 +259,7 @@ export default function SearchCity({ networks }: { networks: Network[] }) {
             transition={{ delay: 0.5, duration: 1 }}
           >
             <span className="text-xs uppercase tracking-[0.4em] font-medium">
-              Scroll to explore
+              Explore the Map
             </span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
