@@ -39,12 +39,11 @@ export default function ExplorerSection({ networks }: { networks: Network[] }) {
             </span>
           </div>
           <h2 className="text-5xl md:text-7xl font-bold text-primary mb-8 tracking-tight">
-            The Global Network
+            Join the Bike Share Revolution
           </h2>
           <p className="text-xl text-primary/50 max-w-3xl leading-relaxed">
-            The revolution is worldwide. Explore real-time station data across
-            thousands of cities. Browse the global map below to see what is
-            happening around the world.
+            Explore bike sharing systems across the globe. <br /> Zoom in and
+            browse the map to find available bikes and docks.
           </p>
         </motion.div>
       </section>

@@ -1,128 +1,75 @@
-![Banner](./public/Banner%20Desktop.png)
-![Banner](./public/Banner%20Mobile.png)
+# The Bike Share Revolution 🚲
 
-# CycleMap
+A mobility data story exploring the global impact of bike-sharing systems. This project was created as part of the **RTVE Data Visualization Course** (Second Challenge) to demonstrate how micro-mobility is transforming urban transportation worldwide.
 
-A modern web application for discovering and exploring bike-sharing networks worldwide. Built with Next.js 14, TypeScript, and Mapbox GL JS.
+Visit [The Bike Share Revolution](https://bike-share-revolution.vercel.app/) to explore the live data story.
 
-Visit https://cyclemap-gamma.vercel.app/ to view the deployed application.
+## 📖 The Narrative
 
-## Features
+This project is designed as an immersive scrolling experience that takes you through the evolution and current state of global bike-sharing:
 
-- **Interactive World Map**: Visualize bike-sharing networks globally using Mapbox GL JS
-- **Real-time Station Data**: Monitor bike and dock availability across stations
-- **Responsive Design**: Seamless experience across desktop and mobile devices
-- **Smart Search & Filtering**: Find networks by name or country
-- **Optimized Data Fetching**: Implemented caching strategy using SWR to handle API rate limits
+- **Global Reach**: Discover how bike networks have expanded across continents.
+- **Urban Efficiency**: Real-time data on station availability and dock utilization.
+- **Public Wellbeing**: Insights into how bike-sharing promotes healthier, more sustainable cities.
+- **Local Data**: An interactive explorer allowing users to dive into specific networks and stations in thousands of cities.
 
-## Tech Stack
+## ✨ Key Features
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS (v4) + shadcn/ui 
-- **Map**: Mapbox GL JS
-- **State Management**: React Context
-- **Deployment**: Vercel
+- **Immersive Storytelling**: A distraction-free, narrative-driven UI built for data consumption.
+- **Interactive World Map**: Powered by **Mapbox GL JS**, allowing exploration of thousands of networks globally.
+- **Real-time Station Data**: Live integration with the **CityBikes API** for up-to-the-minute bike and dock availability.
+- **Responsive Visualization**: Dynamic charts and components that adapt to any screen size.
+- **Premium Aesthetics**: A modern, high-contrast design system optimized for readability and visual impact.
 
-## Architecture
+## 🛠️ Tech Stack
 
-### Key Design Decisions
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Map Implementation**: [Mapbox GL JS](https://www.mapbox.com/)
+- **Data Source**: [CityBikes API](https://api.citybik.es/v2/)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-1. **App Router & Server Components**
-
-   - Leveraged Next.js 15 App Router for improved routing and layouts
-   - Used Server Components where possible to reduce client-side JavaScript
-
-2. **Data Fetching Strategy**
-
-   - Created fallback mechanisms for handling API timeouts
-
-3. **Map Implementation**
-
-   - Custom map controls and interactions
-   - Efficient marker clustering for large datasets
-   - Synchronized sidebar and map state
-
-4. **Component Architecture**
-   - Shared UI components using shadcn/ui
-   - Context-based state management for map interactions
-   - Responsive layout with mobile-first approach
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js 18.17 or later
-- Mapbox API key
-- Git
+- A Mapbox API Token
 
 ### Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/cyclemap-frontend.git
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/edgarespinoza7/bike-share-revolution.git
+   ```
 
-# Install dependencies
-cd cyclemap-frontend
-npm install
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-# Set up environment variables
-cp .env.example .env.local
-```
+3. Set up environment variables:
+   Create a `.env.local` file in the root directory:
+   ```env
+   NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_token_here
+   ```
 
-Add your Mapbox API key to `.env.local`:
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-```env
-NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_token_here
-```
+## 📝 Project Context
 
-### Development
+This application was developed by **Edgar Espinoza** to fulfill the requirements of the second challenge in the **RTVE Data Visualization Course**. The goal was to take raw mobility data and transform it into a compelling visual narrative that is both informative and engaging.
 
-```bash
-# Start development server
-npm run dev
-```
+## 🙏 Acknowledgments
 
-Visit `https://cyclemap-gamma.vercel.app/` to view the application.
+- **RTVE** for the data visualization training and inspiration.
+- **CityBikes API** for providing the open-source data that powers this story.
+- **Mapbox** for the powerful mapping tools.
 
-## Challenges & Solutions
-
-### API Rate Limiting
-
-**Challenge**: The bike-sharing API has strict rate limits that affected data freshness.
-
-**Solution**: Implemented SWR with custom configuration:
-
-- Optimized revalidation intervals
-- Implemented stale-while-revalidate pattern
-- Added error boundaries for failed requests
-
-### Map Performance
-
-**Challenge**: Rendering large numbers of markers affected performance.
-
-**Solution**:
-
-- Implemented marker clustering
-- Added viewport-based rendering
-- Optimized layer management
-
-## Project Structure
-
-```
-cyclemap-frontend/
-├── src/
-│   ├── app/             # App router pages and layouts
-│   ├── components/      # Reusable components
-│   ├── context/         # React context providers
-│   ├── lib/            # Utilities and API functions
-│   └── types/          # TypeScript definitions
-├── public/             # Static assets
-└── tailwind.config.js  # Tailwind configuration
-```
-
-## Acknowledgments
-
-- [CityBikes API](https://api.citybik.es/v2/) for providing bike-sharing data
-- [Mapbox](https://www.mapbox.com/) for map visualization
-- [shadcn/ui](https://ui.shadcn.com/) for UI components
+---
+A mobility data story by [Edgar Espinoza](https://www.linkedin.com/in/edgarespinozadev/)
